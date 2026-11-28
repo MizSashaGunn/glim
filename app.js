@@ -121,7 +121,23 @@ function load() {
   try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.v === 1 && Array.isArray(o.habits)) return o; } catch (e) {}
   return null;
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} updateWidget(); }
+
+/* In the Android app, send a tiny summary to the home-screen widget. Does nothing on the web. */
+function updateWidget() {
+  const cap = window.Capacitor;
+  if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return;
+  try {
+    const W = (cap.Plugins && cap.Plugins.GlimWidget) || (cap.registerPlugin && cap.registerPlugin('GlimWidget'));
+    const d = S.days[dayKey()] || {habits: {}};
+    const n = Object.keys(d.habits || {}).length + S.tasks.filter(t => t.doneOn === dayKey()).length;
+    const line = d.planCelebrated ? "You finished today's plan! I'm so proud of you."
+      : n === 0 ? (S.lights ? "I'm here whenever you're ready." : "Hi, I'm Glim. Tap to say hello.")
+      : n < 3 ? "You've already done something kind for yourself today."
+      : "Look how bright I am. That's all you.";
+    W.update({data: JSON.stringify({day: dayKey(), today: n, lights: S.lights, line})}).catch(() => {});
+  } catch (e) {}
+}
 
 let S = load() || fresh();
 const today = () => { const k = dayKey(); return S.days[k] || (S.days[k] = {mood: null, habits: {}, plan: null}); };
@@ -459,7 +475,8 @@ let shownDay = dayKey();
 setInterval(() => { if (dayKey() !== shownDay) { shownDay = dayKey(); render(); } }, 60000);
 
 // Lets the app work offline and be installed (only on a real website or localhost)
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+// (Skipped inside the Android app, which already has everything built in.)
+if ('serviceWorker' in navigator && !window.Capacitor && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 })();
