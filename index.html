@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!--
+  Glim: a gentle habit companion.
+  index.html  = what's on the page
+  style.css   = how it looks
+  app.js      = how it works (and everything Glim says)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Glim</title>
+  <meta name="description" content="A gentle habit companion that glows brighter when you look after yourself.">
+  <meta name="theme-color" content="#151836">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <h1>Glim</h1>
+    <p id="today-date" class="date"></p>
+  </header>
+
+  <!-- ===== Glim's little world ===== -->
+  <section class="stage" id="stage" aria-label="Glim">
+    <svg id="scene" viewBox="0 0 320 220" role="img" aria-labelledby="scene-title">
+      <title id="scene-title">Glim, a little lantern spirit, glowing on a hill at night</title>
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#151836"/>
+          <stop offset="1" stop-color="#2e2756"/>
+        </linearGradient>
+        <radialGradient id="halo">
+          <stop offset="0" stop-color="#ffd27a" stop-opacity=".85"/>
+          <stop offset=".45" stop-color="#ffb454" stop-opacity=".32"/>
+          <stop offset="1" stop-color="#ffb454" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="flame" cx=".5" cy=".62" r=".62">
+          <stop offset="0" stop-color="#fff6d8"/>
+          <stop offset=".55" stop-color="#ffd27a"/>
+          <stop offset="1" stop-color="#ff9f43"/>
+        </radialGradient>
+        <linearGradient id="aurora" x1="0" x2="1">
+          <stop offset="0" stop-color="#5ee6b0" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#5ee6b0" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#8c7bff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="320" height="220" fill="url(#sky)"/>
+
+      <!-- Surprises that appear as you collect lights -->
+      <path class="m m-aurora" d="M0 62 C80 22 160 72 320 32 L320 72 C200 102 100 52 0 97 Z" fill="url(#aurora)"/>
+      <g class="m m-stars" fill="#fff8e1">
+        <circle cx="22" cy="20" r="1.2"/><circle cx="58" cy="44" r="1"/><circle cx="96" cy="16" r="1.4"/>
+        <circle cx="128" cy="38" r="1"/><circle cx="196" cy="18" r="1.2"/><circle cx="226" cy="50" r="1"/>
+        <circle cx="300" cy="22" r="1.3"/><circle cx="40" cy="78" r="1"/><circle cx="290" cy="84" r="1.1"/>
+        <circle cx="112" cy="70" r=".9"/><circle cx="214" cy="80" r=".9"/><circle cx="8" cy="52" r="1"/>
+      </g>
+      <g class="m m-moon">
+        <circle cx="268" cy="44" r="16" fill="#fff3c4"/>
+        <circle cx="275" cy="39" r="14" fill="#191b3c"/>
+      </g>
+      <g class="m m-string">
+        <path d="M0 26 Q80 60 160 28 Q240 60 320 26" stroke="#4a4770" stroke-width="1.2" fill="none"/>
+        <circle cx="30" cy="36" r="2.6" fill="#ffb3c7"/><circle cx="62" cy="42" r="2.6" fill="#ffe08a"/>
+        <circle cx="96" cy="41" r="2.6" fill="#9be7ff"/><circle cx="128" cy="35" r="2.6" fill="#c6b6ff"/>
+        <circle cx="192" cy="35" r="2.6" fill="#ffe08a"/><circle cx="224" cy="41" r="2.6" fill="#ffb3c7"/>
+        <circle cx="258" cy="42" r="2.6" fill="#9be7ff"/><circle cx="290" cy="36" r="2.6" fill="#c6b6ff"/>
+      </g>
+
+      <!-- Hills -->
+      <path d="M0 176 C70 150 120 160 160 158 C210 156 260 146 320 168 L320 220 L0 220 Z" fill="#1d2a40"/>
+      <path d="M0 198 C80 182 220 190 320 196 L320 220 L0 220 Z" fill="#17213a"/>
+      <g class="m m-flowers">
+        <circle cx="62" cy="168" r="2.2" fill="#ffb3c7"/><circle cx="70" cy="171" r="1.6" fill="#c6b6ff"/>
+        <circle cx="236" cy="162" r="2.2" fill="#9be7ff"/><circle cx="246" cy="165" r="1.6" fill="#ffb3c7"/>
+        <circle cx="112" cy="163" r="1.8" fill="#ffe08a"/><circle cx="208" cy="160" r="1.8" fill="#c6b6ff"/>
+      </g>
+
+      <g id="fireflies" fill="#ffe08a"></g>
+
+      <!-- Glim -->
+      <g id="glim" tabindex="0" role="button" aria-label="Glim. Tap to say hi.">
+        <g class="bob">
+          <circle class="halo" cx="160" cy="108" r="64" fill="url(#halo)"/>
+          <path d="M148 64 Q160 46 172 64" fill="none" stroke="#9b96b8" stroke-width="3" stroke-linecap="round"/>
+          <rect x="140" y="62" width="40" height="9" rx="3" fill="#9b96b8"/>
+          <rect x="134" y="70" width="52" height="69" rx="16" fill="rgba(255,236,200,.10)" stroke="#9b96b8" stroke-width="2.5"/>
+          <g class="spirit">
+            <path class="flame" d="M160 84 C171 95 178 105 178 115 C178 126 170 133 160 133 C150 133 142 126 142 115 C142 105 149 95 160 84 Z" fill="url(#flame)"/>
+            <ellipse cx="149" cy="120" rx="3" ry="2" fill="#ff8a8a" opacity=".45"/>
+            <ellipse cx="171" cy="120" rx="3" ry="2" fill="#ff8a8a" opacity=".45"/>
+            <g class="eyes-open" fill="#3a2a1a">
+              <ellipse cx="154" cy="114" rx="2.2" ry="3.2"/>
+              <ellipse cx="166" cy="114" rx="2.2" ry="3.2"/>
+            </g>
+            <g class="eyes-happy" fill="none" stroke="#3a2a1a" stroke-width="2" stroke-linecap="round">
+              <path d="M151 115 Q154 111 157 115"/>
+              <path d="M163 115 Q166 111 169 115"/>
+            </g>
+            <path d="M156.5 121 Q160 124.5 163.5 121" fill="none" stroke="#3a2a1a" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <rect x="140" y="138" width="40" height="8" rx="3" fill="#9b96b8"/>
+        </g>
+      </g>
+      <g id="sparkles"></g>
+    </svg>
+
+    <div class="bubble" aria-live="polite">
+      <p id="say"></p>
+    </div>
+
+    <div class="stage-foot">
+      <p class="lights"><strong id="light-count">0</strong> lights · <span id="next-surprise"></span></p>
+      <button type="button" class="link-btn" id="hard-day-btn">Having a hard day?</button>
+    </div>
+  </section>
+
+  <!-- ===== Mood check-in ===== -->
+  <section class="card mood" id="mood" aria-labelledby="mood-q">
+    <h2 id="mood-q">How are you feeling today?</h2>
+    <div class="mood-row" id="mood-buttons"></div>
+    <p class="mood-set" id="mood-set" hidden></p>
+  </section>
+
+  <!-- ===== Tabs ===== -->
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="tab-today" aria-controls="panel-today" aria-selected="true">Today</button>
+    <button type="button" role="tab" id="tab-habits" aria-controls="panel-habits" aria-selected="false">Habits</button>
+    <button type="button" role="tab" id="tab-tasks" aria-controls="panel-tasks" aria-selected="false">Tasks</button>
+    <button type="button" role="tab" id="tab-jar" aria-controls="panel-jar" aria-selected="false">Light jar</button>
+  </nav>
+
+  <!-- Today -->
+  <section class="panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today">
+    <div class="panel-head">
+      <h2>Today's plan</h2>
+      <button type="button" class="btn primary" id="plan-btn">Plan my day</button>
+    </div>
+    <p class="hint" id="plan-hint">Glim picks a few things for today, based on how you feel and what's due. The tiny versions always count.</p>
+    <ul class="list" id="plan-list"></ul>
+  </section>
+
+  <!-- Habits -->
+  <section class="panel" id="panel-habits" role="tabpanel" aria-labelledby="tab-habits" hidden>
+    <h2>Daily habits</h2>
+    <p class="hint">Do the full thing or the tiny version. Both make Glim glow.</p>
+    <ul class="list" id="habit-list"></ul>
+    <form class="card form" id="habit-form">
+      <h3>Add a habit</h3>
+      <label for="habit-name">Habit</label>
+      <input id="habit-name" type="text" maxlength="60" placeholder="e.g. Read for 10 minutes" required>
+      <label for="habit-tiny">Tiny version, for hard days</label>
+      <input id="habit-tiny" type="text" maxlength="80" placeholder="e.g. Read one page">
+      <button type="submit" class="btn primary">Add habit</button>
+    </form>
+  </section>
+
+  <!-- Tasks -->
+  <section class="panel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+    <h2>Tasks</h2>
+    <form class="card form" id="task-form">
+      <label for="task-title">What needs doing?</label>
+      <input id="task-title" type="text" maxlength="80" placeholder="e.g. Call the dentist" required>
+      <div class="form-row">
+        <div>
+          <label for="task-size">How big?</label>
+          <select id="task-size">
+            <option value="quick">Quick (under 15 min)</option>
+            <option value="medium" selected>Medium</option>
+            <option value="big">Big</option>
+          </select>
+        </div>
+        <div>
+          <label for="task-due">Due (optional)</label>
+          <input id="task-due" type="date">
+        </div>
+      </div>
+      <label class="check"><input id="task-important" type="checkbox"> This one matters a lot</label>
+      <button type="submit" class="btn primary">Add task</button>
+    </form>
+    <h3>To do</h3>
+    <ul class="list" id="task-list"></ul>
+    <h3>Done</h3>
+    <ul class="list" id="done-list"></ul>
+    <button type="button" class="link-btn" id="clear-done">Clear finished tasks</button>
+  </section>
+
+  <!-- Light jar -->
+  <section class="panel" id="panel-jar" role="tabpanel" aria-labelledby="tab-jar" hidden>
+    <h2>Light jar</h2>
+    <p class="hint" id="jar-summary"></p>
+    <div id="jar-list"></div>
+
+    <details class="card data">
+      <summary>Your data</summary>
+      <p>Everything stays on this device. Nothing is sent anywhere. To move Glim to another device, copy your backup code there.</p>
+      <button type="button" class="btn" id="backup-btn">Copy backup code</button>
+      <label for="restore-code">Restore from a backup code</label>
+      <textarea id="restore-code" rows="3" spellcheck="false"></textarea>
+      <button type="button" class="btn" id="restore-btn">Restore</button>
+      <button type="button" class="btn danger" id="reset-btn">Start fresh</button>
+      <p class="hint" id="data-msg" aria-live="polite"></p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <p>Glim keeps everything on your device. No accounts, no cookies, no tracking.</p>
+    <p>Made by Sasha Gunn · Built with Claude</p>
+  </footer>
+</div>
+
+<!-- ===== Hard day ===== -->
+<dialog id="hard-day" aria-labelledby="hard-title">
+  <h2 id="hard-title">It's okay to have a hard day</h2>
+  <p id="hard-say"></p>
+  <div class="dialog-actions">
+    <button type="button" class="btn primary" id="one-tiny">Give me just one tiny thing</button>
+    <button type="button" class="btn" id="sit-with">Sit with Glim for a minute</button>
+    <button type="button" class="btn" id="hard-close">Close</button>
+  </div>
+  <div class="support">
+    <p>If you've been struggling for a while, talking to someone can really help: a friend, your doctor, or a counsellor.</p>
+    <p><strong>If you're in crisis or thinking about ending your life, call or text 988</strong>, any time, in Canada and the US. Elsewhere, call your local emergency number.</p>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
