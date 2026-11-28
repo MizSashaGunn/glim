@@ -4,8 +4,8 @@
   and falls back to the saved copy when you're offline.
   If you add a new file to the app, add it to FILES too.
 */
-const CACHE = 'glim-v1';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'glim-v2';
+const FILES = ['./', 'index.html', 'privacy.html', 'credits.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
