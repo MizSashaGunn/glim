@@ -1,36 +1,85 @@
 /*
-  Glim's look. Colors live in the :root block so they're easy to change.
-  Glim's night scene keeps the same look in light and dark mode.
+  Glim's look.
+  Glim has three themes. Each one is a set of colours below, chosen with
+  data-palette on the <html> tag (the theme picker in the Light jar sets it).
+  Glim himself always stays warm: he's the only orange thing on screen.
 */
-:root {
-  --bg: #f5f3fb;          /* page background, a soft lavender white */
-  --surface: #ffffff;     /* cards */
-  --ink: #1f1d33;         /* main text */
-  --muted: #625f80;       /* softer text */
-  --line: #e2ddef;        /* thin borders */
-  --accent: #c7661b;      /* warm lantern amber, for buttons */
-  --accent-ink: #ffffff;  /* text on accent buttons */
-  --accent-soft: #fbeedd; /* light amber fill */
-  --done: #2f7d5b;        /* "done" green */
-  --done-soft: #e2f3ea;
-  --danger: #b3364a;
-  --radius: 16px;
-  --font: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+/* Glim's own font: Nunito (SIL Open Font License), bundled with the app so
+   nothing is downloaded from a font service. License: fonts/OFL.txt */
+@font-face {
+  font-family: "Nunito";
+  src: url("fonts/Nunito.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-display: swap;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #11122a;
-    --surface: #1b1d3a;
-    --ink: #ecebf7;
-    --muted: #a6a4c6;
-    --line: #2d2f55;
-    --accent: #ffb454;
-    --accent-ink: #2a1a05;
-    --accent-soft: #33294a;
-    --done: #6fd3a4;
-    --done-soft: #1f3a37;
-    --danger: #ff8a9b;
-  }
+
+/* Theme 1: Moonlit night (the default) */
+:root, :root[data-palette="moon"] {
+  --bg: #0f1226;          /* page background */
+  --surface: #181c38;     /* cards */
+  --ink: #e9ecfb;         /* main text */
+  --muted: #a3a9cc;       /* softer text */
+  --line: #283060;        /* thin borders */
+  --accent: #b9b4ff;      /* moonlight lilac, for buttons */
+  --accent-ink: #14122e;  /* text on accent buttons */
+  --accent-soft: #262a55; /* soft lilac fill */
+  --done: #c6ef7a;        /* firefly green for "done" */
+  --done-soft: #24331f;
+  --danger: #ff9bb0;
+  --sky-1: #0b1030;  --sky-2: #23285a;
+  --hill-1: #182046; --hill-2: #121838;
+  --stage: #12163a;  --metal: #a9b0d8;
+  --bubble: #eef0ff; --bubble-ink: #1a1c3a;
+  --stage-ink: #c9cdf0; --stage-hi: #c6ef7a;
+  color-scheme: dark;
+}
+
+/* Theme 2: Forest at dusk */
+:root[data-palette="forest"] {
+  --bg: #0f1a17;
+  --surface: #172521;
+  --ink: #e6f0ea;
+  --muted: #9fb8ad;
+  --line: #24382f;
+  --accent: #7fd6b5;      /* mossy teal */
+  --accent-ink: #0c201a;
+  --accent-soft: #1f3a32;
+  --done: #c9e57a;
+  --done-soft: #26351f;
+  --danger: #ff9e8a;
+  --sky-1: #0e1f22;  --sky-2: #2c4140;
+  --hill-1: #1a2e24; --hill-2: #13241c;
+  --stage: #12221f;  --metal: #9fb3a6;
+  --bubble: #eef6f0; --bubble-ink: #14261f;
+  --stage-ink: #bcd3c8; --stage-hi: #c9e57a;
+  color-scheme: dark;
+}
+
+/* Theme 3: Soft pastel */
+:root[data-palette="pastel"] {
+  --bg: #f7f3fb;
+  --surface: #ffffff;
+  --ink: #2b2540;
+  --muted: #6f6787;
+  --line: #e6ddf0;
+  --accent: #7458c7;      /* lavender */
+  --accent-ink: #ffffff;
+  --accent-soft: #ece6fb;
+  --done: #2f8a6a;        /* mint */
+  --done-soft: #def5ec;
+  --danger: #c2416b;
+  --sky-1: #a796e0;  --sky-2: #f2c3d6;
+  --hill-1: #a8dcc6; --hill-2: #8fceb5;
+  --stage: #a796e0;  --metal: #ffffff;
+  --bubble: #ffffff; --bubble-ink: #2b2540;
+  --stage-ink: #3b2f5e; --stage-hi: #3b2f5e;
+  color-scheme: light;
+}
+
+:root {
+  --radius: 16px;
+  --font: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -67,17 +116,26 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   justify-content: space-between;
   padding: 18px 0 12px;
 }
-.top h1 { font-size: 1.6rem; letter-spacing: .02em; }
+.top h1 { font-size: 1.7rem; font-weight: 900; letter-spacing: .01em; }
+h2, h3, .btn, .tabs button { font-weight: 800; }
 .date { margin: 0; color: var(--muted); }
 
 /* ===== Glim's scene ===== */
 .stage {
   --glow: .45;
-  background: #191b3c;
+  background: var(--stage);
   border-radius: 22px;
   overflow: hidden;
-  color: #f3efff;
+  color: var(--stage-ink);
 }
+/* Scene colours follow the theme */
+.sky-1 { stop-color: var(--sky-1); }
+.sky-2 { stop-color: var(--sky-2); }
+.hill-1 { fill: var(--hill-1); }
+.hill-2 { fill: var(--hill-2); }
+.moon-cut { fill: var(--sky-1); }
+.metal { fill: var(--metal); }
+.metal-line { stroke: var(--metal); }
 #scene { display: block; width: 100%; height: auto; }
 
 #glim { cursor: pointer; outline: none; }
@@ -132,8 +190,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .bubble {
   position: relative;
   margin: -6px 14px 0;
-  background: #fffaf0;
-  color: #2a2440;
+  background: var(--bubble);
+  color: var(--bubble-ink);
   border-radius: 16px;
   padding: 12px 16px;
   min-height: 3.2em;
@@ -146,7 +204,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   margin-left: -8px;
   border: 8px solid transparent;
   border-top: 0;
-  border-bottom-color: #fffaf0;
+  border-bottom-color: var(--bubble);
 }
 .bubble p { margin: 0; font-size: 1.05rem; }
 .bubble.pop { animation: pop .35s ease-out; }
@@ -160,9 +218,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   gap: 6px 12px;
   padding: 10px 16px 14px;
 }
-.lights { margin: 0; font-size: .9rem; color: #c9c4e6; }
-.lights strong { color: #ffd27a; font-variant-numeric: tabular-nums; }
-.stage .link-btn { color: #ffd27a; }
+.lights { margin: 0; font-size: .9rem; color: var(--stage-ink); }
+.lights strong { color: var(--stage-hi); font-variant-numeric: tabular-nums; }
+.stage .link-btn { color: var(--stage-hi); }
 
 /* ===== Cards, buttons, forms ===== */
 .card {
@@ -281,7 +339,23 @@ input[type="text"], input[type="date"], select, textarea {
   background: var(--accent-soft);
   color: var(--ink);
 }
-.tag.urgent { background: #fde0e4; color: #8a1f30; }
+.tag.urgent { background: var(--danger); color: var(--bg); }
+
+/* Theme picker */
+.themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.theme-btn {
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 8px;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 700;
+  font-size: .85rem;
+}
+.theme-btn[aria-pressed="true"] { border-color: var(--accent); }
+.swatch { display: flex; height: 26px; border-radius: 8px; overflow: hidden; margin-bottom: 6px; }
+.swatch span { flex: 1; }
 .empty { color: var(--muted); padding: 8px 2px; margin: 0; }
 .edit-form { display: flex; flex-direction: column; gap: 6px; width: 100%; }
 

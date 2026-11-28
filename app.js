@@ -93,6 +93,19 @@ const DEFAULT_HABITS = [
 ];
 const MOODS = ['Rough', 'Low', 'Okay', 'Good', 'Great'];
 
+/* Glim's three worlds. Colours themselves live in style.css. swatch = colours shown on the picker. */
+const THEMES = [
+  {id: 'moon', name: 'Moonlit night', bar: '#0f1226', swatch: ['#0b1030', '#b9b4ff', '#c6ef7a']},
+  {id: 'forest', name: 'Forest at dusk', bar: '#0f1a17', swatch: ['#0e1f22', '#7fd6b5', '#c9e57a']},
+  {id: 'pastel', name: 'Soft pastel', bar: '#f7f3fb', swatch: ['#a796e0', '#f2c3d6', '#a8dcc6']}
+];
+function applyTheme() {
+  const t = THEMES.find(x => x.id === S.theme) || THEMES[0];
+  document.documentElement.dataset.palette = t.id;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', t.bar);
+}
+
 /* ================= Helpers ================= */
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2, '0');
@@ -349,6 +362,11 @@ function render() {
   $('#jar-summary').textContent = S.jar.length
     ? `${S.lights} lights collected, and you've shown up on ${days.size} ${days.size === 1 ? 'day' : 'days'}. Every light here is something good you did.`
     : 'Every time you do something kind for yourself, a light goes in the jar. Your first one is waiting.';
+  // Theme picker
+  applyTheme();
+  $('#themes').innerHTML = THEMES.map(t => `<button type="button" class="theme-btn" data-theme="${t.id}" aria-pressed="${(S.theme || 'moon') === t.id}">
+    <span class="swatch" aria-hidden="true">${t.swatch.map(c => `<span style="background:${c}"></span>`).join('')}</span>${t.name}</button>`).join('');
+
   const byDay = {};
   S.jar.slice(0, 150).forEach(j => { (byDay[j.d] = byDay[j.d] || []).push(j.t); });
   $('#jar-list').innerHTML = Object.keys(byDay).map(x =>
@@ -377,7 +395,8 @@ document.querySelector('.tabs').addEventListener('keydown', e => {
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const ds = b.dataset;
-  if (ds.mood) { today().mood = +ds.mood; say(pick('mood' + ds.mood), +ds.mood >= 4); save(); render(); }
+  if (ds.theme) { S.theme = ds.theme; save(); render(); say(ds.theme === 'forest' ? "Ooh, the forest. I love the smell of moss." : ds.theme === 'pastel' ? "So soft and cosy. I feel like a little marshmallow." : "Back under the moon. My favourite night sky."); }
+  else if (ds.mood) { today().mood = +ds.mood; say(pick('mood' + ds.mood), +ds.mood >= 4); save(); render(); }
   else if (ds.habit) doHabit(ds.habit, ds.kind);
   else if (ds.task) doTask(ds.task);
   else if (ds.delTask) { S.tasks = S.tasks.filter(x => x.id !== ds.delTask); save(); render(); } // lights already earned stay in the jar

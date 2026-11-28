@@ -5,8 +5,10 @@
   style.css   = how it looks
   app.js      = how it works (and everything Glim says)
 -->
-<html lang="en">
+<html lang="en" data-palette="moon">
 <head>
+  <!-- Apply your saved theme straight away, so the page never flashes the wrong colours -->
+  <script>try { var t = JSON.parse(localStorage.getItem('glim-v1')).theme; if (t) document.documentElement.dataset.palette = t; } catch (e) {}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Glim</title>
@@ -31,8 +33,8 @@
       <title id="scene-title">Glim, a little lantern spirit, glowing on a hill at night</title>
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#151836"/>
-          <stop offset="1" stop-color="#2e2756"/>
+          <stop offset="0" class="sky-1"/>
+          <stop offset="1" class="sky-2"/>
         </linearGradient>
         <radialGradient id="halo">
           <stop offset="0" stop-color="#ffd27a" stop-opacity=".85"/>
@@ -63,7 +65,7 @@
       </g>
       <g class="m m-moon">
         <circle cx="268" cy="44" r="16" fill="#fff3c4"/>
-        <circle cx="275" cy="39" r="14" fill="#191b3c"/>
+        <circle cx="275" cy="39" r="14" class="moon-cut"/>
       </g>
       <g class="m m-string">
         <path d="M0 26 Q80 60 160 28 Q240 60 320 26" stroke="#4a4770" stroke-width="1.2" fill="none"/>
@@ -74,8 +76,8 @@
       </g>
 
       <!-- Hills -->
-      <path d="M0 176 C70 150 120 160 160 158 C210 156 260 146 320 168 L320 220 L0 220 Z" fill="#1d2a40"/>
-      <path d="M0 198 C80 182 220 190 320 196 L320 220 L0 220 Z" fill="#17213a"/>
+      <path d="M0 176 C70 150 120 160 160 158 C210 156 260 146 320 168 L320 220 L0 220 Z" class="hill-1"/>
+      <path d="M0 198 C80 182 220 190 320 196 L320 220 L0 220 Z" class="hill-2"/>
       <g class="m m-flowers">
         <circle cx="62" cy="168" r="2.2" fill="#ffb3c7"/><circle cx="70" cy="171" r="1.6" fill="#c6b6ff"/>
         <circle cx="236" cy="162" r="2.2" fill="#9be7ff"/><circle cx="246" cy="165" r="1.6" fill="#ffb3c7"/>
@@ -88,9 +90,9 @@
       <g id="glim" tabindex="0" role="button" aria-label="Glim. Tap to say hi.">
         <g class="bob">
           <circle class="halo" cx="160" cy="108" r="64" fill="url(#halo)"/>
-          <path d="M148 64 Q160 46 172 64" fill="none" stroke="#9b96b8" stroke-width="3" stroke-linecap="round"/>
-          <rect x="140" y="62" width="40" height="9" rx="3" fill="#9b96b8"/>
-          <rect x="134" y="70" width="52" height="69" rx="16" fill="rgba(255,236,200,.10)" stroke="#9b96b8" stroke-width="2.5"/>
+          <path d="M148 64 Q160 46 172 64" fill="none" class="metal-line" stroke-width="3" stroke-linecap="round"/>
+          <rect x="140" y="62" width="40" height="9" rx="3" class="metal"/>
+          <rect x="134" y="70" width="52" height="69" rx="16" fill="rgba(255,236,200,.10)" class="metal-line" stroke-width="2.5"/>
           <g class="spirit">
             <path class="flame" d="M160 84 C171 95 178 105 178 115 C178 126 170 133 160 133 C150 133 142 126 142 115 C142 105 149 95 160 84 Z" fill="url(#flame)"/>
             <ellipse cx="149" cy="120" rx="3" ry="2" fill="#ff8a8a" opacity=".45"/>
@@ -105,7 +107,7 @@
             </g>
             <path d="M156.5 121 Q160 124.5 163.5 121" fill="none" stroke="#3a2a1a" stroke-width="1.6" stroke-linecap="round"/>
           </g>
-          <rect x="140" y="138" width="40" height="8" rx="3" fill="#9b96b8"/>
+          <rect x="140" y="138" width="40" height="8" rx="3" class="metal"/>
         </g>
       </g>
       <g id="sparkles"></g>
@@ -196,6 +198,11 @@
     <h2>Light jar</h2>
     <p class="hint" id="jar-summary"></p>
     <div id="jar-list"></div>
+
+    <section class="card data" aria-labelledby="theme-title">
+      <h3 id="theme-title" style="margin:0">Glim's world</h3>
+      <div class="themes" id="themes"></div>
+    </section>
 
     <details class="card data">
       <summary>Your data</summary>
